@@ -1,0 +1,6 @@
+node_modules/
+.env
+contacts.json
+.agents/
+.claude/
+*.log

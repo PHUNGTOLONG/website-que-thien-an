@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTX Quế Thiên An | Trang quản trị liên hệ</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-main: #0a0a0a;
+      --bg-surface: #121212;
+      --bg-surface-glass: rgba(22, 22, 22, 0.65);
+      --color-primary: #8C5A3C;
+      --color-accent: #D4AF37;
+      --color-accent-hover: #F3E5AB;
+      --text-primary: #F5F5F7;
+      --text-secondary: #A1A1A6;
+      --text-muted: #6E6E73;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(212, 175, 55, 0.2);
+      --shadow-glow: 0 0 20px rgba(212, 175, 55, 0.15);
+      --transition-fast: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Admin Header */
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      letter-spacing: 1.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .title-area h1 {
+      font-size: 1.1rem;
+      color: var(--color-accent);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+
+    .title-area p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Action Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 24px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--color-accent);
+      color: #0a0a0a;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-accent-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-primary);
+      margin-right: 10px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--color-accent);
+      background: rgba(212, 175, 55, 0.05);
+    }
+
+    /* Stats Board */
+    .stats-board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Table Container */
+    .table-container {
+      background-color: var(--bg-surface-glass);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+      overflow-x: auto;
+    }
+
+    .contacts-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .contacts-table th {
+      padding: 14px 16px;
+      border-bottom: 2px solid var(--border-color);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    .contacts-table td {
+      padding: 16px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      vertical-align: top;
+    }
+
+    .contacts-table tr:hover td {
+      background-color: rgba(255, 255, 255, 0.01);
+      color: var(--text-primary);
+    }
+
+    .contacts-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-time { width: 15%; }
+    .col-name { width: 18%; font-weight: 600; color: var(--text-primary); }
+    .col-email { width: 18%; }
+    .col-phone { width: 12%; }
+    .col-qty { width: 17%; }
+    .col-msg { width: 20%; }
+
+    .tag-qty {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background-color: rgba(140, 90, 60, 0.15);
+      border: 1px solid rgba(140, 90, 60, 0.3);
+      color: var(--color-primary);
+    }
+
+    .tag-qty.highlight {
+      background-color: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--color-accent);
+    }
+
+    .message-text {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      max-height: 80px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    .no-data {
+      text-align: center;
+      padding: 60px 0;
+      color: var(--text-muted);
+    }
+
+    .no-data-icon {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body {
+        padding: 20px 10px;
+      }
+      .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="admin-header">
+      <div class="logo">
+        <svg width="35" height="35" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#D4AF37" />
+              <stop offset="100%" stop-color="#8A640F" />
+            </linearGradient>
+          </defs>
+          <path d="M50 12 C68 28, 76 48, 72 74 C58 68, 50 64, 50 50 C50 64, 42 68, 28 74 C24 48, 32 28, 50 12 Z" fill="url(#gold)" />
+        </svg>
+        <span class="logo-text">QUẾ THIÊN AN</span>
+      </div>
+      
+      <div class="title-area">
+        <h1>Trang quản trị liên hệ</h1>
+        <p>Danh sách khách hàng đăng ký trải nghiệm nước ngọt quế không đường</p>
+      </div>
+
+      <div class="actions">
+        <a href="index.html" class="btn btn-secondary">Xem website chính</a>
+        <button class="btn btn-primary" id="btn-export">Xuất file CSV (Excel)</button>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <section class="stats-board">
+      <div class="stat-card">
+        <span class="stat-label">Tổng lượt đăng ký</span>
+        <span class="stat-value" id="stat-total">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Đăng ký mua hàng/trải nghiệm</span>
+        <span class="stat-value" id="stat-orders">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Chỉ cần tư vấn/liên hệ sỉ</span>
+        <span class="stat-value" id="stat-inquires">0</span>
+      </div>
+    </section>
+
+    <!-- Table content -->
+    <div class="table-container">
+      <table class="contacts-table" id="contacts-table">
+        <thead>
+          <tr>
+            <th style="width: 5%">STT</th>
+            <th class="col-time">Thời gian</th>
+            <th class="col-name">Họ và tên</th>
+            <th class="col-email">Email</th>
+            <th class="col-phone">Số điện thoại</th>
+            <th class="col-qty">Đăng ký trải nghiệm</th>
+            <th class="col-msg">Lời nhắn</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <!-- Data will be loaded asynchronously -->
+          <tr>
+            <td colspan="7" class="no-data">
+              <span class="no-data-icon">⏳</span>
+              Đang tải danh sách đăng ký...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let cachedContacts = [];
+
+      // Hàm tải danh sách liên hệ từ API
+      async function loadContacts() {
+        const tbody = document.getElementById('table-body');
+        try {
+          const response = await fetch('/api/contacts');
+          if (!response.ok) {
+            throw new Error('Không thể fetch dữ liệu');
+          }
+          const contacts = await response.json();
+          cachedContacts = contacts;
+
+          // Sắp xếp contacts mới nhất ở trên đầu
+          contacts.sort((a, b) => b.id - a.id);
+
+          // Cập nhật thống kê
+          updateStats(contacts);
+
+          if (contacts.length === 0) {
+            tbody.innerHTML = `
+              <tr>
+                <td colspan="7" class="no-data">
+                  <span class="no-data-icon">📁</span>
+                  Chưa có thông tin khách hàng đăng ký nào được lưu.
+                </td>
+              </tr>
+            `;
+            return;
+          }
+
+          // Render bảng
+          tbody.innerHTML = '';
+          contacts.forEach((contact, idx) => {
+            const tr = document.createElement('tr');
+            
+            const localTime = new Date(contact.createdAt).toLocaleString('vi-VN', {
+              hour: '2-digit',
+              minute: '2-digit',
+              day: '2-digit',
+              month: '2-digit',
+              year: 'numeric'
+            });
+
+            // Highlight tag nếu là đơn đặt hàng lon/thùng
+            const isPurchase = contact.quantity && contact.quantity !== 'Chỉ liên hệ tư vấn';
+            const qtyTagClass = isPurchase ? 'tag-qty highlight' : 'tag-qty';
+
+            tr.innerHTML = `
+              <td>${idx + 1}</td>
+              <td>${localTime}</td>
+              <td class="col-name">${escapeHTML(contact.name)}</td>
+              <td><a href="mailto:${escapeHTML(contact.email)}">${escapeHTML(contact.email)}</a></td>
+              <td><a href="tel:${escapeHTML(contact.phone)}">${escapeHTML(contact.phone)}</a></td>
+              <td><span class="${qtyTagClass}">${escapeHTML(contact.quantity)}</span></td>
+              <td><div class="message-text">${escapeHTML(contact.message || '—')}</div></td>
+            `;
+            tbody.appendChild(tr);
+          });
+
+        } catch (error) {
+          console.error('Lỗi khi tải dữ liệu admin:', error);
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="7" class="no-data" style="color: #ff3b30">
+                <span class="no-data-icon">⚠️</span>
+                Lỗi tải danh sách. Vui lòng kiểm tra lại kết nối đến máy chủ.
+              </td>
+            </tr>
+          `;
+        }
+      }
+
+      // Cập nhật thẻ thống kê
+      function updateStats(contacts) {
+        document.getElementById('stat-total').textContent = contacts.length;
+        
+        const ordersCount = contacts.filter(c => c.quantity && c.quantity !== 'Chỉ liên hệ tư vấn').length;
+        document.getElementById('stat-orders').textContent = ordersCount;
+        
+        const inquiresCount = contacts.length - ordersCount;
+        document.getElementById('stat-inquires').textContent = inquiresCount;
+      }
+
+      // Hàm escape tránh lỗi XSS
+      function escapeHTML(str) {
+        if (!str) return '';
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      // Xử lý xuất CSV tương thích tốt với Excel (UTF-8 có BOM)
+      document.getElementById('btn-export').addEventListener('click', () => {
+        if (cachedContacts.length === 0) {
+          alert('Không có dữ liệu khách hàng để xuất!');
+          return;
+        }
+
+        // UTF-8 BOM
+        let csvContent = "\uFEFF";
+        csvContent += "STT,Thời gian gửi,Họ và tên,Email,Số điện thoại,Đăng ký trải nghiệm,Lời nhắn\r\n";
+
+        cachedContacts.forEach((c, idx) => {
+          const time = new Date(c.createdAt).toLocaleString('vi-VN');
+          const row = [
+            idx + 1,
+            `"${time.replace(/"/g, '""')}"`,
+            `"${c.name.replace(/"/g, '""')}"`,
+            `"${c.email.replace(/"/g, '""')}"`,
+            `"${c.phone.replace(/"/g, '""')}"`,
+            `"${c.quantity.replace(/"/g, '""')}"`,
+            `"${(c.message || '').replace(/"/g, '""')}"`
+          ].join(",");
+          csvContent += row + "\r\n";
+        });
+
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.setAttribute("href", url);
+        link.setAttribute("download", `Danh_sach_khach_hang_QueThienAn_${new Date().toISOString().slice(0,10)}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      });
+
+      // Tải dữ liệu ban đầu
+      loadContacts();
+    });
+  </script>
+</body>
+</html>
